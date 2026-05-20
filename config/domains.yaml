@@ -1,0 +1,43 @@
+# Global settings
+settings:
+  # Custom DNS resolver (leave empty for system default / 8.8.8.8 fallback)
+  resolver: ""
+  # Lookup timeout (e.g., 5s, 10s)
+  timeout: "5s"
+  # Verbose output
+  verbose: false
+
+# Domains to monitor for DNSSEC validation
+domains:
+  # Major public domains (well-known, properly signed)
+  - name: cloudflare.com
+    description: "Cloudflare CDN and security"
+    tags: [cdn, security, infrastructure]
+
+  - name: google.com
+    description: "Google search and services"
+    tags: [search, infrastructure]
+
+  - name: github.com
+    description: "GitHub code hosting"
+    tags: [developer, infrastructure]
+
+  - name: cloudflare.com
+    description: "DNSSEC test - Cloudflare (properly signed)"
+    tags: [reference]
+
+  - name: dnssec-failed.org
+    description: "Known DNSSEC validation failure (should show as INSECURE)"
+    tags: [reference]
+
+  - name: example.com
+    description: "Example domain for testing"
+    tags: [reference]
+
+  - name: verisign.com
+    description: "VeriSign (registry operator)"
+    tags: [registry]
+
+  - name: iana.org
+    description: "IANA (internet registry)"
+    tags: [registry, infrastructure]
